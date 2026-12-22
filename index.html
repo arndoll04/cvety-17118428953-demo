@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Касиопея – магазин цветов в Люберцах, Южная улица</title>
+<meta name="description" content="Букеты, розы охапками и корзины с цветами на Южной улице в Люберцах. Назовите повод и бюджет – флористы подберут цветы.">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Касиопея – букеты в Люберцах под ваш бюджет">
+<meta property="og:image" content="assets/hero.webp">
+<link rel="preload" as="image" href="assets/hero.webp" fetchpriority="high">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%2323663a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ysabeau:wght@400;500;600&family=Ysabeau+Office:wght@400;500;600;700&display=swap">
+<style>
+:root { --c-canvas: #e9e9ec; --c-surface: #f7f7f9; --c-ink: #25272c; --c-ink-soft: #555963; --c-accent: #23663a; --c-accent-ink: #ffffff; --f-display: "Ysabeau", system-ui, sans-serif; --f-text: "Ysabeau Office", system-ui, sans-serif; }
+</style>
+<link rel="stylesheet" href="style-lite.css">
+<style>
+body { font-size: 18px; line-height: 1.5; font-variant-numeric: lining-nums; }
+main { max-width: none; padding: 0; }
+main img { height: auto; }
+.in { max-width: 1240px; margin: 0 auto; padding-inline: var(--gut); }
+h1, h2 { font-weight: 500; letter-spacing: -.02em; }
+h2 { font-size: clamp(2rem, 4.2vw, 3.3rem); line-height: 1.05; }
+.sec { padding-top: clamp(72px, 10vw, 136px); }
+.head { display: grid; gap: 12px; max-width: 40em; margin-bottom: clamp(26px, 4vw, 44px); }
+.head p { color: var(--c-ink-soft); }
+.s-bar__brand { font-size: 1.5rem; font-weight: 500; }
+.s-btn { font-size: 1.05rem; }
+
+/* первый экран: серая стена и розы, которые выходят за край */
+.top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); min-height: calc(100svh - 72px); }
+.top__text { display: grid; align-content: center; justify-items: start; gap: 24px; padding: 40px clamp(20px, 4vw, 64px) 56px max(var(--gut), calc((100vw - 1240px) / 2 + var(--gut))); }
+.top h1 { font-size: clamp(2.7rem, 5.6vw, 5.2rem); line-height: .98; }
+.top__text p { max-width: 30em; font-size: 1.15rem; }
+.top__photo { margin: 0; position: relative; overflow: hidden; border-bottom-left-radius: 46% 30%; }
+.top__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 45% 70%; }
+.acts { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* рассмотрите розу */
+.rose { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(280px, .75fr); gap: clamp(24px, 4vw, 64px); align-items: center; }
+.rose__stage { position: relative; aspect-ratio: 1 / 1; max-height: 78svh; width: 100%; border: 0; padding: 0; border-radius: 10px; overflow: hidden; background: #8d8b88; cursor: zoom-in; display: block; }
+.rose__stage.is-near { cursor: zoom-out; }
+.rose__stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; opacity: 0; transition: opacity .45s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
+.rose__stage img.is-on { opacity: 1; }
+.rose__stage img[data-v="a"] { transform: scale(1); }
+.rose__stage.is-near img[data-v="a"] { transform: scale(1.35); }
+.rose__stage img[data-v="b"] { transform: scale(.86); }
+.rose__stage.is-near img[data-v="b"] { transform: scale(1); }
+.rose__side { display: grid; gap: 26px; justify-items: start; }
+.rose__name { font: 500 clamp(1.8rem, 3vw, 2.6rem)/1.05 var(--f-display); min-height: 1.05em; }
+.sw { display: flex; flex-wrap: wrap; gap: 12px; }
+.sw button { width: 62px; height: 62px; border-radius: 50%; border: 3px solid var(--c-canvas); outline: 2px solid transparent; padding: 0; cursor: pointer; background-size: 230%; background-position: 45% 45%; transition: outline-color .2s ease; }
+.sw button[aria-pressed="true"] { outline-color: var(--c-ink); }
+.sw button:focus-visible, .rose__stage:focus-visible { outline: 3px solid var(--c-accent); outline-offset: 2px; }
+.seg { display: inline-flex; border: 1px solid color-mix(in srgb, var(--c-ink) 25%, transparent); border-radius: 8px; padding: 4px; }
+.seg button { font: 600 1rem/1 var(--f-text); min-height: 44px; padding: 0 18px; border: 0; border-radius: 5px; background: none; color: var(--c-ink); cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--c-ink); color: #fff; }
+.seg button:focus-visible { outline: 2px solid var(--c-accent); outline-offset: 2px; }
+.small { font-size: .98rem; color: var(--c-ink-soft); max-width: 34em; }
+
+/* корзины: разные размеры, как на прилавке */
+.shelf { display: grid; grid-template-columns: repeat(12, 1fr); gap: 14px; }
+.shelf figure { margin: 0; }
+.shelf img { width: 100%; height: 100%; object-fit: cover; border-radius: 8px; }
+.shelf figure:nth-child(1) { grid-column: span 7; aspect-ratio: 8 / 7; }
+.shelf figure:nth-child(2) { grid-column: span 5; }
+.shelf figure:nth-child(3) { grid-column: span 4; aspect-ratio: 4 / 5; }
+.shelf figure:nth-child(4) { grid-column: span 4; aspect-ratio: 4 / 5; }
+.shelf figure:nth-child(5) { grid-column: span 4; aspect-ratio: 4 / 5; }
+
+/* бюджет */
+.budget { background: var(--c-accent); color: #fff; margin-top: clamp(72px, 10vw, 136px); padding-block: clamp(56px, 8vw, 104px); }
+.budget .in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 88px); align-items: start; }
+.budget .head { margin: 0; } .budget .head p { color: #dcebe0; }
+.budget blockquote { margin: 18px 0 0; font: 500 1.45rem/1.3 var(--f-display); }
+.budget cite { display: block; margin-top: 8px; font: 400 1rem/1.4 var(--f-text); color: #dcebe0; }
+.form { background: var(--c-surface); color: var(--c-ink); border-radius: 10px; padding: clamp(20px, 3vw, 34px); display: grid; gap: 22px; }
+.form fieldset { border: 0; margin: 0; padding: 0; } .form legend, .form label.l { font-weight: 700; padding: 0; margin-bottom: 10px; display: block; }
+.opts { display: flex; flex-wrap: wrap; gap: 8px; }
+.opts label { position: relative; } .opts input { position: absolute; opacity: 0; inset: 0; }
+.opts span { display: grid; place-items: center; min-height: 44px; padding: 0 16px; border-radius: 6px; border: 1px solid color-mix(in srgb, var(--c-ink) 25%, transparent); cursor: pointer; }
+.opts input:checked + span { background: var(--c-ink); color: #fff; border-color: var(--c-ink); }
+.opts input:focus-visible + span { outline: 2px solid var(--c-accent); outline-offset: 2px; }
+.sum { display: flex; align-items: baseline; gap: 8px; border-bottom: 2px solid var(--c-ink); max-width: 260px; }
+.sum input { font: 500 2rem/1.2 var(--f-display); width: 100%; min-width: 0; border: 0; background: none; color: inherit; padding: 4px 0; outline: 0; }
+.sum:focus-within { border-color: var(--c-accent); box-shadow: 0 2px 0 var(--c-accent); }
+.msg { border-left: 3px solid var(--c-accent); padding-left: 14px; }
+.note { font-size: .98rem; color: var(--c-ink-soft); min-height: 1.5em; }
+
+/* отзывы */
+.says { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(32px, 5vw, 64px) clamp(32px, 7vw, 110px); }
+.says blockquote { margin: 0; font: 500 clamp(1.3rem, 2vw, 1.7rem)/1.32 var(--f-display); }
+.says figure { margin: 0; } .says figcaption { margin-top: 12px; color: var(--c-ink-soft); }
+.more { margin-top: 36px; }
+
+/* где */
+.where { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
+.where img { width: 100%; border-radius: 8px; }
+.where dl { margin: 24px 0 28px; display: grid; gap: 14px; } .where dt { color: var(--c-ink-soft); font-size: .98rem; } .where dd { margin: 0; font-size: 1.25rem; }
+.s-foot { max-width: 1240px; }
+
+@media (max-width: 860px) {
+  .s-bar__right .s-btn { display: none; }
+  .top { grid-template-columns: 1fr; min-height: 0; }
+  .top__photo { order: -1; height: 46svh; border-bottom-left-radius: 50% 22%; }
+  .top__text { padding: 28px var(--gut) 8px; gap: 18px; }
+  .rose, .budget .in, .where { grid-template-columns: 1fr; }
+  .rose__stage { max-height: none; }
+  .rose__side { gap: 18px; }
+  .shelf figure:nth-child(n) { grid-column: span 6; aspect-ratio: 4 / 5; }
+  .shelf figure:nth-child(1) { grid-column: span 12; aspect-ratio: 1 / 1; }
+  .says { grid-template-columns: 1fr; }
+}
+@media (max-width: 420px) { .sw button { width: 54px; height: 54px; } .acts .s-btn { flex: 1 1 100%; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } html { scroll-behavior: auto; } }
+</style>
+</head>
+<body class="s-lite" id="top">
+<header class="s-bar" data-bar>
+  <a class="s-bar__brand" href="#top">Касиопея</a>
+  <div class="s-bar__right">
+    <a class="s-bar__tel" href="tel:+79652291541">+7 (965) 229-15-41</a>
+    <a class="s-btn s-btn--sm" href="https://vk.ru/kasiopeyaflower" target="_blank" rel="noopener">Написать ВКонтакте</a>
+  </div>
+</header>
+<main>
+  <section class="top">
+    <div class="top__text">
+      <h1>Букеты в Люберцах под ваш бюджет</h1>
+      <p>Назовите повод и сумму – флористы «Касиопеи» на Южной улице подберут цветы. Каждый день с 9:00 до 21:00.</p>
+      <div class="acts"><a class="s-btn" href="https://vk.ru/kasiopeyaflower" target="_blank" rel="noopener">Написать ВКонтакте</a><a class="s-btn s-btn--ghost" href="tel:+79652291541">Позвонить</a></div>
+    </div>
+    <figure class="top__photo"><img src="assets/hero.webp" alt="Коралловые пионовидные розы крупно" width="1500" height="1505" fetchpriority="high"></figure>
+  </section>
+
+  <section class="sec in" id="rozy">
+    <div class="head"><h2>Рассмотрите розу</h2><p>Выберите цвет, а потом нажмите на фото: увидите бутон вблизи.</p></div>
+    <div class="rose">
+      <button class="rose__stage" type="button" data-stage aria-label="Показать розу вблизи"></button>
+      <div class="rose__side">
+        <p class="rose__name" data-name aria-live="polite"></p>
+        <div class="sw" role="group" aria-label="Цвет розы" data-sw></div>
+        <div class="seg" role="group" aria-label="Как показать"><button type="button" data-view="a">Вся охапка</button><button type="button" data-view="b">Вблизи</button></div>
+        <button class="s-btn" type="button" data-ask>Спросить про эту розу</button>
+        <p class="note" data-asknote role="status"></p>
+        <p class="small">Цветы в магазине меняются. Какие розы есть сегодня, подскажут в сообщении или по телефону.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec in">
+    <div class="head"><h2>Корзины и букеты</h2><p>Работы с карточки магазина на Яндекс Картах. Понравилась – пришлите её фото и спросите, соберут ли похожую.</p></div>
+    <div class="shelf">
+      <figure><img src="assets/korzina-1.webp" alt="Корзина с персиковыми розами и лиловыми хризантемами" loading="lazy" width="896" height="1000"></figure>
+      <figure><img src="assets/buket-1.webp" alt="Букет сиреневых роз с гипсофилой в розовой упаковке" loading="lazy" width="767" height="1000"></figure>
+      <figure><img src="assets/korzina-3.webp" alt="Нежная корзина с розами и лентами" loading="lazy" width="750" height="1000"></figure>
+      <figure><img src="assets/gvozdiki.webp" alt="Фиолетовые гвоздики в коробке" loading="lazy" width="759" height="1000"></figure>
+      <figure><img src="assets/korzina-4.webp" alt="Большая корзина красных цветов" loading="lazy" width="750" height="1000"></figure>
+    </div>
+  </section>
+
+  <section class="budget" id="budget">
+    <div class="in">
+      <div>
+        <div class="head"><h2>Скажите, сколько готовы потратить</h2><p>Из ответов сложится сообщение – его останется отправить.</p></div>
+        <blockquote>«Девочки всегда подбирают хороший набор для букета под ограниченный бюджет.»<cite>Арина М., отзыв на Яндекс Картах, 3 июня</cite></blockquote>
+      </div>
+      <form class="form" data-form onsubmit="return false">
+        <fieldset><legend>Повод</legend><div class="opts">
+          <label><input type="radio" name="why" value="на день рождения" checked><span>День рождения</span></label>
+          <label><input type="radio" name="why" value="на свадьбу"><span>Свадьба</span></label>
+          <label><input type="radio" name="why" value="для коллег"><span>Коллегам</span></label>
+          <label><input type="radio" name="why" value="без повода"><span>Без повода</span></label>
+        </div></fieldset>
+        <div><label class="l" for="sum">Бюджет</label><div class="sum"><input id="sum" name="sum" inputmode="numeric" autocomplete="off" placeholder="ваша сумма" maxlength="7"><span>₽</span></div></div>
+        <p class="msg" data-msg aria-live="polite"></p>
+        <div class="acts"><button class="s-btn" type="button" data-send>Скопировать и открыть ВКонтакте</button><a class="s-btn s-btn--ghost" href="tel:+79652291541">Позвонить</a></div>
+        <p class="note" data-note role="status"></p>
+      </form>
+    </div>
+  </section>
+
+  <section class="sec in">
+    <div class="head"><h2>4,7 на Яндекс Картах</h2><p>310 оценок и 144 отзыва. Вот три из них, слово в слово.</p></div>
+    <div class="says">
+      <figure><blockquote>«Единственный в округе магазин цветов, где нашел Пионы Корал Шарм. Простояли с пятницы до вторника.»</blockquote><figcaption>Александр К., 20 мая</figcaption></figure>
+      <figure><blockquote>«Мне нравится этот магазин, работают классные флористы. В 2023 покупала свадебный букет себе, в 2025 пришли за вторым для дочки)»</blockquote><figcaption>оксана колесова, 31 июля 2025</figcaption></figure>
+      <figure><blockquote>«Цены очень хорошие, вежливый приятный персонал. Наверное лет 10 цветы покупаю здесь»</blockquote><figcaption>Михаил Прочерков, 23 июля 2025</figcaption></figure>
+    </div>
+    <p class="more"><a class="s-link" href="https://yandex.ru/maps/org/kasiopeya/17118428953/reviews/" target="_blank" rel="noopener">Читать все отзывы на Яндекс Картах</a></p>
+  </section>
+
+  <section class="sec in where" id="gde">
+    <img src="assets/fasad.webp" alt="Магазин на Южной улице: одноэтажное здание с оранжевой полосой" loading="lazy" width="1000" height="564">
+    <div>
+      <h2>Заходите на Южную</h2>
+      <dl><div><dt>Адрес</dt><dd>Люберцы, Южная улица</dd></div><div><dt>Часы работы</dt><dd>Каждый день, 9:00–21:00</dd></div><div><dt>Телефон</dt><dd><a href="tel:+79652291541">+7 (965) 229-15-41</a></dd></div></dl>
+      <div class="acts"><a class="s-btn" href="https://yandex.ru/maps/org/kasiopeya/17118428953/" target="_blank" rel="noopener">Построить маршрут</a></div>
+    </div>
+  </section>
+</main>
+<footer class="s-foot"><p>Касиопея, Люберцы</p><p>Цветы, букеты, доставка</p></footer>
+<script>
+(function () {
+  var VK = 'https://vk.ru/kasiopeyaflower';
+  var R = [['rozovaya', 'Розовая', 'розовые'], ['zheltaya', 'Жёлтая', 'жёлтые'], ['korall', 'Коралловая', 'коралловые'], ['krem', 'Белая с кремовой серединой', 'белые с кремовой серединой'], ['belaya', 'Белая с зеленцой', 'белые с зеленцой']];
+  var $ = function (s) { return document.querySelector(s); }, stage = $('[data-stage]'), sw = $('[data-sw]'), views = [].slice.call(document.querySelectorAll('[data-view]'));
+  var cur = 0, near = false;
+  R.forEach(function (r, i) {
+    ['a', 'b'].forEach(function (v) { var im = new Image(); im.loading = i ? 'lazy' : 'eager'; im.decoding = 'async'; im.dataset.i = i; im.dataset.v = v; im.alt = ''; im.src = 'assets/' + r[0] + '-' + v + '.webp'; stage.appendChild(im); });
+    var b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', r[1]); b.style.backgroundImage = 'url(assets/' + r[0] + '-b.webp)';
+    b.addEventListener('click', function () { cur = i; draw(); }); sw.appendChild(b);
+  });
+  function draw() {
+    stage.classList.toggle('is-near', near); stage.setAttribute('aria-label', near ? 'Показать всю охапку' : 'Показать розу вблизи');
+    [].forEach.call(stage.children, function (im) { var on = +im.dataset.i === cur && (im.dataset.v === 'b') === near; im.classList.toggle('is-on', on); im.alt = on ? R[cur][1] + (near ? ' роза вблизи' : ' роза, вся охапка') : ''; });
+    [].forEach.call(sw.children, function (b, i) { b.setAttribute('aria-pressed', i === cur); });
+    views.forEach(function (b) { b.setAttribute('aria-pressed', (b.dataset.view === 'b') === near); });
+    $('[data-name]').textContent = R[cur][1]; $('[data-asknote]').textContent = '';
+  }
+  stage.addEventListener('click', function () { near = !near; draw(); });
+  views.forEach(function (b) { b.addEventListener('click', function () { near = b.dataset.view === 'b'; draw(); }); });
+  draw();
+  function send(text, note) {
+    window.open(VK, '_blank', 'noopener');
+    var bad = function () { note.textContent = 'Не удалось скопировать. Напишите так: ' + text; };
+    if (!navigator.clipboard) return bad();
+    navigator.clipboard.writeText(text).then(function () { note.textContent = 'Текст скопирован. Вставьте его в сообщение группе.'; }, bad);
+  }
+  $('[data-ask]').addEventListener('click', function () { send('Здравствуйте! Есть ли сегодня ' + R[cur][2] + ' розы, как на фото? Сколько стоит букет?', $('[data-asknote]')); });
+  var form = $('[data-form]');
+  function text() {
+    var n = form.sum.value.replace(/\D/g, ''); form.sum.value = n.replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+    return 'Здравствуйте! Нужен букет ' + form.why.value + (n ? ', бюджет – ' + form.sum.value + ' ₽' : '') + '. Что можете собрать?';
+  }
+  function upd() { $('[data-msg]').textContent = text(); $('[data-note]').textContent = ''; }
+  form.addEventListener('input', upd); upd();
+  $('[data-send]').addEventListener('click', function () { send(text(), $('[data-note]')); });
+  var bar = $('[data-bar]'); addEventListener('scroll', function () { bar.classList.toggle('is-scrolled', scrollY > 8); }, { passive: true });
+})();
+</script>
+</body>
+</html>
